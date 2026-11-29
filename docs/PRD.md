@@ -1,191 +1,183 @@
-# PRD · <Nombre de tu producto>
+# PRD · <RepuestoMarket
 
-> Documento de requisitos del producto (Product Requirements Document).
-> Complétalo en el Sprint 0 (historia H0.3) y pide la aprobación del profesor en un Issue.
-> Cada requisito funcional (RF) se convierte en un Issue con la plantilla "Historia de usuario".
+Documento de requisitos del producto (PRD).
+Sprint 1 · Ingeniería inversa y definición del producto.
 
-| Campo | Valor |
-| --- | --- |
-| Alumno | klei |
-| Proyecto n.º | 3  RepuestoMarket|
-| Sitio de referencia | |
-| Compañero revisor | Pendiente de confirmar |
-| URL desplegada | (se completa en el Sprint 5) |
+Campo	Valor
+Alumno	kleidy
+Proyecto n.º	3 · RepuestoMarket
+Sitio de referencia	Mercado Libre Venezuela
+Compañero revisor	Yennifer Torres
+URL desplegada	Pendiente para el Sprint 5
 
-## 1. Problema
+1. Problema
 
-Las personas que necesitan comprar repuestos tienen dificultades para encontrar rápidamente la pieza adecuada entre diferentes opciones y publicaciones.
+Las personas que necesitan comprar repuestos para vehículos tienen dificultades para encontrar rápidamente la pieza adecuada entre diferentes opciones y publicaciones. La búsqueda puede tomar mucho tiempo cuando los productos están desorganizados o no cuentan con filtros adecuados. RepuestoMarket busca facilitar la búsqueda y consulta de repuestos mediante un catálogo organizado, un buscador y filtros combinados.
 
-## 2. Usuarios
+2. Usuarios
 
--Personas que necesitan buscar, consultar y comparar repuestos, así como vendedores que desean ofrecer sus productos.
+* Usuario principal: compradores que necesitan buscar, consultar y comparar repuestos para vehículos. Pueden acceder desde teléfonos móviles o computadoras.
+* Usuario secundario: vendedores de repuestos que necesitan registrar y ofrecer sus productos para que los compradores puedan encontrarlos.
 
-## 3. Objetivo y métrica de éxito
-* Encontrar repuestos relacionados con los términos ingresados.
+3. Objetivo y métrica de éxito
+
+El objetivo de RepuestoMarket es permitir que los compradores encuentren repuestos de forma rápida y organizada.
+
+Métrica de éxito: lograr que un usuario pueda localizar un repuesto utilizando el buscador y los filtros en menos de 30 segundos.
+
+También se busca:
+
+* Mostrar resultados relacionados con las palabras ingresadas.
 * Permitir combinar varios filtros.
-* Mostrar resultados relevantes y organizados.
+* Presentar resultados organizados y relevantes.
 * Facilitar la consulta de información de cada repuesto.
 
-## 4. Alcance del MVP
-
-Entre 5 y 8 funcionalidades que SÍ entran este semestre.
-
-Alcance del MVP
+4. Alcance del MVP
 
 Durante este semestre se desarrollarán las siguientes funcionalidades:
 
-1. Registro de repuestos: permitir agregar repuestos con nombre, descripción, categoría y características.
-2. Listado de repuestos: mostrar los repuestos disponibles en la plataforma.
-3. Búsqueda por palabras clave: permitir encontrar repuestos escribiendo términos relacionados.
-4. Índice invertido: implementar una estructura que facilite localizar repuestos mediante palabras clave.
-5. Filtros combinados: permitir aplicar varios filtros para precisar los resultados.
-6. Consulta de detalles: mostrar información específica de cada repuesto.
-7. Ordenamiento de resultados: organizar los resultados para facilitar su consulta.
+1. Registro de repuestos con nombre, descripción, categoría y características.
+2. Listado de repuestos disponibles.
+3. Búsqueda por palabras clave.
+4. Implementación de un índice invertido para localizar repuestos.
+5. Aplicación de filtros combinados, como categoría, precio y disponibilidad.
+6. Consulta de detalles de cada repuesto.
+7. Ordenamiento de los resultados de búsqueda.
 
-### Funcionalidades → carpetas de `src/` (screaming architecture)
+Funcionalidades → carpetas de src/
 
-Cada funcionalidad del alcance será una carpeta en `src/`. Nómbralas en inglés y en plural.
+Funcionalidad	Carpeta
+Registro de repuestos	src/listings
+Listado de repuestos	src/products
+Búsqueda por palabras clave	src/searches
+Índice invertido	src/indexes
+Filtros combinados	src/filters
+Consulta de detalles	src/details
+Ordenamiento de resultados	src/sorting
 
-Funcionalidad           Nombre de carpeta
-Registro de repuestos    spare-parts
-Listado de repuestos       listings
-Búsqueda por palabras clave searches
-Índice invertido             indexes
-Filtros combinados           filters
-Consulta de detalles         details
-Ordenamiento de resultados
+5. Fuera de alcance
 
-## 5. Fuera de alcance
+Durante este semestre RepuestoMarket no incluirá:
 
-Lo que NO vas a construir.
-
--Funcionalidades fuera del alcance
-
-Durante este semestre, RepuestoMarket no incluirá las siguientes funcionalidades:
-
-1. Aplicación móvil para Android o iOS.
+1. Aplicación móvil nativa para Android o iOS.
 2. Procesamiento de pagos en línea.
 3. Gestión de envíos y entregas a domicilio.
 4. Chat en tiempo real entre compradores y vendedores.
 5. Integración con servicios externos de facturación.
-6. Sistema de recomendaciones automáticas mediante inteligencia artificial.
+6. Sistema de recomendaciones mediante inteligencia artificial.
 
-## 6. Requisitos funcionales
+6. Requisitos funcionales
 
+ID	Requisito	Prioridad
+RF-01	El sistema debe permitir registrar nuevos repuestos.	Alta
+RF-02	El sistema debe mostrar el listado de repuestos disponibles.	Alta
+RF-03	El sistema debe permitir buscar repuestos mediante palabras clave.	Alta
+RF-04	El sistema debe utilizar un índice invertido para localizar repuestos relacionados con la búsqueda.	Alta
+RF-05	El sistema debe permitir aplicar varios filtros simultáneamente.	Alta
+RF-06	El sistema debe mostrar los detalles de cada repuesto.	Alta
+RF-07	El sistema debe permitir ordenar los resultados de búsqueda.	Media
 
-Requisitos funcionales
+7. Requisitos no funcionales
 
-1. El sistema debe permitir registrar nuevos repuestos.
-2. El sistema debe permitir visualizar el listado de repuestos disponibles.
-3. El sistema debe permitir buscar repuestos mediante palabras clave.
-4. El sistema debe utilizar un índice invertido para localizar información relacionada con la búsqueda.
-5. El sistema debe permitir aplicar varios filtros simultáneamente.
-6. El sistema debe mostrar los detalles de cada repuesto.
-7. El sistema debe permitir ordenar los resultados de búsqueda.
+1. Diseño responsive: la aplicación debe funcionar en pantallas de 375 px y 1280 px.
+2. Accesibilidad: alcanzar una puntuación Lighthouse de al menos 90.
+3. Buenas prácticas: alcanzar una puntuación Lighthouse de al menos 90.
+4. Confiabilidad: la aplicación debe responder correctamente a las operaciones realizadas.
+5. Mantenibilidad: el código debe estar organizado para facilitar futuras modificaciones.
+6. Rendimiento: el sistema debe funcionar con 10.000 registros sin congelarse.
+7. Usabilidad: la interfaz debe ser sencilla y fácil de utilizar.
 
-## 7. Requisitos no funcionales
+8. Modelo de datos
 
-- Requisitos no funcionales
-
-1. Rendimiento: las búsquedas deben ejecutarse de manera eficiente.
-2. Usabilidad: la interfaz debe ser sencilla y fácil de utilizar.
-3. Seguridad: el sistema debe proteger la información almacenada.
-4. Mantenibilidad: el código debe estar organizado para facilitar futuras modificaciones.
-5. Confiabilidad: el sistema debe responder correctamente ante las operaciones realizadas.
-6. Escalabilidad: la estructura debe permitir incorporar más repuestos y funcionalidades en el futuro.
-
-## 8. Modelo de datos
-
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
-
-```mermaid
-erDiagram
-  CLIENTE ||--o{ PEDIDO : hace
-  PEDIDO ||--|{ LINEA_PEDIDO : contiene
-  PRODUCTO ||--o{ LINEA_PEDIDO : aparece_en
-  CLIENTE {
-    int id PK
-    text nombre
-    text telefono
-  }
-  PEDIDO {
-    int id PK
-    int cliente_id FK
-    timestamptz creado_en
-  }
-```
 Diagrama entidad-relación
 
 erDiagram
     VENDEDORES ||--o{ REPUESTOS : publica
     CATEGORIAS ||--o{ REPUESTOS : clasifica
     VENDEDORES {
-        INTEGER id PK
-        VARCHAR nombre
-        VARCHAR correo UK
-        TIMESTAMP creado_en
+        int id PK
+        varchar nombre
+        varchar correo UK
+        timestamp creado_en
     }
     CATEGORIAS {
-        INTEGER id PK
-        VARCHAR nombre
-        TEXT descripcion
+        int id PK
+        varchar nombre UK
+        text descripcion
     }
     REPUESTOS {
-        INTEGER id PK
-        INTEGER vendedor_id FK
-        INTEGER categoria_id FK
-        VARCHAR nombre
-        TEXT descripcion
-        NUMERIC precio
-        INTEGER existencia
-        TIMESTAMP creado_en
+        int id PK
+        int vendedor_id FK
+        int categoria_id FK
+        varchar nombre
+        text descripcion
+        numeric precio
+        int existencia
+        timestamp creado_en
     }
 
 Tablas de PostgreSQL
 
-Tabla: vendedores
+Tabla vendedores
 
 Campo	Tipo	Restricción
-id	INTEGER	PRIMARY KEY
+id	SERIAL	PRIMARY KEY
 nombre	VARCHAR(100)	NOT NULL
 correo	VARCHAR(150)	UNIQUE, NOT NULL
-creado_en	TIMESTAMP	NOT NULL
+creado_en	TIMESTAMPTZ	NOT NULL
 
-Tabla: categorias
+Tabla categorias
 
 Campo	Tipo	Restricción
-id	INTEGER	PRIMARY KEY
-nombre	VARCHAR(100)	NOT NULL
+id	SERIAL	PRIMARY KEY
+nombre	VARCHAR(100)	UNIQUE, NOT NULL
 descripcion	TEXT	Opcional
 
-Tabla: repuestos
+Tabla repuestos
 
 Campo	Tipo	Restricción
-id	INTEGER	PRIMARY KEY
-vendedor_id	INTEGER	FOREIGN KEY
-categoria_id	INTEGER	FOREIGN KEY
+id	SERIAL	PRIMARY KEY
+vendedor_id	INTEGER	FOREIGN KEY, NOT NULL
+categoria_id	INTEGER	FOREIGN KEY, NOT NULL
 nombre	VARCHAR(150)	NOT NULL
 descripcion	TEXT	Opcional
-precio	NUMERIC(10,2)	NOT NULL
-existencia	INTEGER	NOT NULL
-creado_en	TIMESTAMP	NOT NULL
+precio	NUMERIC(10,2)	NOT NULL, mayor o igual a 0
+existencia	INTEGER	NOT NULL, mayor o igual a 0
+creado_en	TIMESTAMPTZ	NOT NULL
 
-Relaciones
+Relaciones:
 
 * Un vendedor puede publicar muchos repuestos.
 * Una categoría puede contener muchos repuestos.
 * Cada repuesto pertenece a un vendedor y a una categoría.
 
-Las claves foráneas permiten relacionar las tablas y mantener la integridad de los datos.
+SQL inicial
 
-## 9. Reto técnico distintivo
+CREATE TABLE vendedores (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    correo VARCHAR(150) UNIQUE NOT NULL,
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE categorias (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) UNIQUE NOT NULL,
+    descripcion TEXT
+);
+CREATE TABLE repuestos (
+    id SERIAL PRIMARY KEY,
+    vendedor_id INTEGER NOT NULL REFERENCES vendedores(id),
+    categoria_id INTEGER NOT NULL REFERENCES categorias(id),
+    nombre VARCHAR(150) NOT NULL,
+    descripcion TEXT,
+    precio NUMERIC(10,2) NOT NULL CHECK (precio >= 0),
+    existencia INTEGER NOT NULL DEFAULT 0 CHECK (existencia >= 0),
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
 
-El que te tocó en el catálogo y cómo piensas resolverlo.
+9. Reto técnico distintivo
 
-Reto técnico distintivo
-
-El principal reto técnico de RepuestoMarket será desarrollar un buscador eficiente utilizando un índice invertido, que permita localizar repuestos a partir de palabras clave.
+El principal reto técnico de RepuestoMarket será desarrollar un buscador eficiente utilizando un índice invertido que permita localizar repuestos a partir de palabras clave.
 
 El sistema deberá:
 
@@ -197,22 +189,22 @@ El sistema deberá:
 
 Este reto permitirá mejorar la velocidad y precisión de las búsquedas dentro del marketplace.
 
-## 10. Riesgos y preguntas abiertas
+10. Riesgos y preguntas abiertas
 
--Riesgos
+Riesgos
 
 1. Rendimiento de búsqueda: el índice invertido podría tardar en actualizarse cuando se registren muchos repuestos.
-    * Mitigación: optimizar las consultas y mantener actualizado el índice.
+    Mitigación: optimizar las consultas y mantener actualizado el índice.
 2. Datos incorrectos: los vendedores podrían registrar información incompleta o equivocada.
-    * Mitigación: validar los datos antes de guardar cada repuesto.
+    Mitigación: validar los datos antes de guardar cada repuesto.
 3. Duplicación de repuestos: podrían registrarse varias veces productos iguales.
-    * Mitigación: establecer validaciones para detectar posibles duplicados.
+    Mitigación: establecer validaciones para detectar posibles duplicados.
 4. Seguridad: existe el riesgo de accesos no autorizados a la información.
-    * Mitigación: implementar controles de acceso y validación de datos.
+    Mitigación: implementar controles de acceso y validación de datos.
 5. Crecimiento del sistema: el aumento de repuestos podría afectar el rendimiento.
-    * Mitigación: diseñar una estructura de base de datos que permita optimizar las consultas.
+    Mitigación: diseñar una estructura de base de datos que permita optimizar las consultas.
 
-    Preguntas abiertas
+Preguntas abiertas
 
 1. ¿Qué información adicional será necesaria para identificar correctamente cada repuesto?
 2. ¿Cómo se verificarán los datos de los vendedores?

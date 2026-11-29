@@ -1,1 +1,132 @@
-/* Estilos de tu recreación */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #263746;
+}
+
+.encabezado {
+    background: #123b63;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.encabezado h1 {
+    margin: 0 0 10px;
+}
+
+.busqueda {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+
+.busqueda input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    background: #55d6be;
+    color: #123b63;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.categorias,
+.catalogo {
+    margin-bottom: 30px;
+}
+
+.filtro {
+    margin: 5px;
+}
+
+.filtro.activo {
+    background: #123b63;
+    color: white;
+}
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.producto-icono {
+    font-size: 42px;
+}
+
+.product-card strong {
+    display: block;
+    color: #123b63;
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+footer {
+    background: #123b63;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+@media (max-width: 480px) {
+    .busqueda {
+        flex-direction: column;
+    }
+
+    .busqueda button {
+        width: 100%;
+    }
+
+    main {
+        padding: 18px 12px;
+    }
+}
+
+/* Mejoras de accesibilidad */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #f4a261;
+    outline-offset: 3px;
+}
+
+button:hover {
+    filter: brightness(0.92);
+}
+
+.product-card h3 {
+    color: #123b63;
+    line-height: 1.4;
+}
+
+.product-card p {
+    line-height: 1.6;
+}

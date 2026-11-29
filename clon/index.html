@@ -1,19 +1,81 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RepuestoMarket</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="encabezado">
+    <h1>RepuestoMarket</h1>
+    <p>Encuentra los repuestos que necesitas</p>
+
+    <div class="busqueda">
+      <label for="buscador">Buscar un repuesto</label>
+      <input id="buscador" type="search" placeholder="Ejemplo: batería, frenos o luces">
+      <button id="boton-buscar">Buscar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="categorias">
+      <h2>Categorías</h2>
+      <button class="filtro" data-categoria="todos">Todos</button>
+      <button class="filtro" data-categoria="baterias">Baterías</button>
+      <button class="filtro" data-categoria="frenos">Frenos</button>
+      <button class="filtro" data-categoria="luces">Luces</button>
+    </section>
+
+    <section class="catalogo">
+      <h2>Repuestos disponibles</h2>
+
+      <div class="productos">
+        <article class="product-card" data-categoria="baterias">
+          <div class="producto-icono">🔋</div>
+          <h3>Batería para vehículo</h3>
+          <p>Ideal para diferentes modelos.</p>
+          <strong>$85</strong>
+          <button class="ver-detalle">Ver detalles</button>
+        </article>
+
+        <article class="product-card" data-categoria="frenos">
+          <div class="producto-icono">⚙️</div>
+          <h3>Kit de frenos</h3>
+          <p>Repuesto para sistema de frenos.</p>
+          <strong>$45</strong>
+          <button class="ver-detalle">Ver detalles</button>
+        </article>
+
+        <article class="product-card" data-categoria="luces">
+          <div class="producto-icono">💡</div>
+          <h3>Luces delanteras</h3>
+          <p>Iluminación para vehículos.</p>
+          <strong>$32</strong>
+          <button class="ver-detalle">Ver detalles</button>
+        </article>
+      </div>
+
+      <p id="sin-resultados" hidden>No encontramos repuestos.</p>
+
+    </section>
+
+    <section id="detalle-producto" class="detalle-producto" hidden>
+      <h2>Detalle del repuesto</h2>
+      <h3 id="detalle-nombre"></h3>
+      <p id="detalle-descripcion"></p>
+      <button id="volver-catalogo">Volver al catálogo</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>RepuestoMarket · Tu marketplace de repuestos</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
 </html>
