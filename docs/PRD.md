@@ -87,93 +87,105 @@ RF-07	El sistema debe permitir ordenar los resultados de búsqueda.	Media
 6. Rendimiento: el sistema debe funcionar con 10.000 registros sin congelarse.
 7. Usabilidad: la interfaz debe ser sencilla y fácil de utilizar.
 
-8. Modelo de datos
+## 8. Modelo de datos
 
-Diagrama entidad-relación
+RepuestoMarket utiliza PostgreSQL para almacenar la información de vendedores, repuestos, categorías e imágenes.
 
+### Diagrama entidad-relación
+
+```mermaid
 erDiagram
-    VENDEDORES ||--o{ REPUESTOS : publica
-    CATEGORIAS ||--o{ REPUESTOS : clasifica
-    VENDEDORES {
+    SELLERS ||--o{ PRODUCTS : publica
+    PRODUCTS ||--o{ PRODUCT_CATEGORIES : pertenece
+    CATEGORIES ||--o{ PRODUCT_CATEGORIES : clasifica
+    PRODUCTS ||--o{ PRODUCT_IMAGES : tiene
+
+    SELLERS {
         int id PK
-        varchar nombre
-        varchar correo UK
-        timestamp creado_en
-    }
-    CATEGORIAS {
-        int id PK
-        varchar nombre UK
-        text descripcion
-    }
-    REPUESTOS {
-        int id PK
-        int vendedor_id FK
-        int categoria_id FK
-        varchar nombre
-        text descripcion
-        numeric precio
-        int existencia
-        timestamp creado_en
+        text name
+        text email UK
+        timestamptz created_at
     }
 
-Tablas de PostgreSQL
+    CATEGORIES {
+        int id PK
+        text name UK
+        text description
+    }
 
-Tabla vendedores
+    PRODUCTS {
+        int id PK
+        int seller_id FK
+        text name
+        text description
+        numeric price
+        int stock
+        timestamptz created_at
+    }
 
-Campo	Tipo	Restricción
-id	SERIAL	PRIMARY KEY
-nombre	VARCHAR(100)	NOT NULL
-correo	VARCHAR(150)	UNIQUE, NOT NULL
-creado_en	TIMESTAMPTZ	NOT NULL
+    PRODUCT_CATEGORIES {
+        int product_id PK, FK
+        int category_id PK, FK
+    }
 
-Tabla categorias
+    PRODUCT_IMAGES {
+        int id PK
+        int product_id FK
+        text image_url UK
+        timestamptz created_at
+    }
+```
 
-Campo	Tipo	Restricción
-id	SERIAL	PRIMARY KEY
-nombre	VARCHAR(100)	UNIQUE, NOT NULL
-descripcion	TEXT	Opcional
+### Tablas de PostgreSQL
 
-Tabla repuestos
+**1. sellers (Vendedores)**
 
-Campo	Tipo	Restricción
-id	SERIAL	PRIMARY KEY
-vendedor_id	INTEGER	FOREIGN KEY, NOT NULL
-categoria_id	INTEGER	FOREIGN KEY, NOT NULL
-nombre	VARCHAR(150)	NOT NULL
-descripcion	TEXT	Opcional
-precio	NUMERIC(10,2)	NOT NULL, mayor o igual a 0
-existencia	INTEGER	NOT NULL, mayor o igual a 0
-creado_en	TIMESTAMPTZ	NOT NULL
+- id: clave primaria.
+- name: nombre del vendedor, obligatorio.
+- email: correo único y obligatorio.
+- created_at: fecha de registro.
 
-Relaciones:
+**2. categories (Categorías)**
 
-* Un vendedor puede publicar muchos repuestos.
-* Una categoría puede contener muchos repuestos.
-* Cada repuesto pertenece a un vendedor y a una categoría.
+- id: clave primaria.
+- name: nombre único y obligatorio.
+- description: descripción opcional.
 
-SQL inicial
+**3. products (Repuestos)**
 
-CREATE TABLE vendedores (
-    id SERIAL PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL,
-    correo VARCHAR(150) UNIQUE NOT NULL,
-    creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE TABLE categorias (
-    id SERIAL PRIMARY KEY,
-    nombre VARCHAR(100) UNIQUE NOT NULL,
-    descripcion TEXT
-);
-CREATE TABLE repuestos (
-    id SERIAL PRIMARY KEY,
-    vendedor_id INTEGER NOT NULL REFERENCES vendedores(id),
-    categoria_id INTEGER NOT NULL REFERENCES categorias(id),
-    nombre VARCHAR(150) NOT NULL,
-    descripcion TEXT,
-    precio NUMERIC(10,2) NOT NULL CHECK (precio >= 0),
-    existencia INTEGER NOT NULL DEFAULT 0 CHECK (existencia >= 0),
-    creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+- id: clave primaria.
+- seller_id: clave foránea del vendedor.
+- name: nombre obligatorio, entre 2 y 120 caracteres.
+- description: descripción obligatoria.
+- price: precio mayor que cero.
+- stock: existencia igual o mayor que cero.
+- created_at: fecha de registro.
+
+**4. product_categories (Relación entre repuestos y categorías)**
+
+- product_id: clave foránea de products.
+- category_id: clave foránea de categories.
+- Ambas columnas forman una clave primaria compuesta.
+
+Esta tabla permite relacionar muchos repuestos con muchas categorías.
+
+**5. product_images (Imágenes de repuestos)**
+
+- id: clave primaria.
+- product_id: clave foránea de products.
+- image_url: dirección de imagen única y obligatoria.
+- created_at: fecha de registro.
+
+### Relaciones
+
+- Un vendedor puede publicar muchos repuestos.
+- Un repuesto puede pertenecer a varias categorías.
+- Una categoría puede contener varios repuestos.
+- Un repuesto puede tener varias imágenes.
+
+### Restricciones de integridad
+
+La base de datos utiliza claves primarias, claves foráneas, campos obligatorios, valores únicos y restricciones CHECK para mantener la integridad de los datos.
 
 9. Reto técnico distintivo
 
